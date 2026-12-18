@@ -4,382 +4,211 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prisha Sanyal-Aich</title>
+  <meta name="description" content="Biotechnology student at KIIT into computational pathology, RNA-seq, statistical genomics and ML for biology. Also a Hindustani classical violinist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --red:   #C1121F;
-      --text:  #111111;
-      --mid:   #444444;
-      --muted: #666666;
-      --light: #999999;
-      --rule:  #e0e0e0;
+      --red-d: #8f0d17;
+      --tint:  #fdf1f2;
+      --text:  #151112;
+      --mid:   #433b3c;
+      --muted: #6b6264;
+      --light: #9a9092;
+      --rule:  #e6d3d5;
+      --bg:    #ffffff;
+      --serif: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      --sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --red:   #ff5964;
+        --red-d: #ff8a92;
+        --tint:  #2a1618;
+        --text:  #f0f0f0;
+        --mid:   #c9c2c3;
+        --muted: #a39b9d;
+        --light: #8a8284;
+        --rule:  #3d2629;
+        --bg:    #141010;
+      }
     }
 
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      background: #ffffff;
+      font-family: var(--serif);
+      background: var(--bg);
       color: var(--text);
-      font-size: 15px;
-      line-height: 1.75;
-      margin: 0;
-      padding: 4rem 2rem 6rem;
+      font-size: 16.5px;
+      line-height: 1.7;
+      padding: 4rem 1.5rem 6rem;
+      border-top: 6px solid var(--red);
+      -webkit-font-smoothing: antialiased;
     }
-    
-    .layout {
-      max-width: 1150px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 240px minmax(0, 660px);
-      gap: 5rem;
-      align-items: start;
-    }
-    
-    .sidebar {
-      position: sticky;
-      top: 3rem;
-    }
-    
-    .main-content {
-      min-width: 0;
-    }
-    
-    
+
+    main { max-width: 740px; margin: 0 auto; }
 
     a { color: var(--red); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
 
     strong { font-weight: 600; }
 
     /* ── Header ─── */
-    header { 
-        margin-bottom: 2.8rem;
-        text-align: center;
-    }
+    header { margin-bottom: 2.8rem; text-align: center; }
 
     header h1 {
-      font-size: 1.55rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      margin-bottom: 0.25rem;
+      font-family: var(--serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      color: var(--red);
+      margin-bottom: 0.5rem;
     }
-
-    .affil {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 1.1rem;
-    }
+    .affil { font-size: 1rem; font-style: italic; color: var(--muted); line-height: 1.6; }
 
     .top-links {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.25rem 1.2rem;
-      font-size: 0.85rem;
-      margin-top: 1rem;
+      gap: 0.5rem 0.7rem;
+      margin-top: 1.2rem;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 500;
     }
+    .top-links a {
+      color: var(--red);
+      border: 1px solid var(--red);
+      border-radius: 999px;
+      padding: 0.15rem 1rem;
+    }
+    .top-links a:hover { background: var(--red); color: #fff; text-decoration: none; }
 
-    .top-links a { color: var(--red); }
-
-    /* ── Section ─── */
+    /* ── Sections ─── */
     section {
       margin-top: 2.8rem;
       padding-top: 1.5rem;
-      border-top: 1px solid var(--rule);
+      border-top: 2px solid var(--red);
     }
-
     section h2 {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
+      font-family: var(--sans);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--red);
       margin-bottom: 1.2rem;
     }
+    section h2::before { content: '#'; margin-right: 0.5em; opacity: 0.7; }
 
-    /* ── Intro ─── */
-    .intro p {
-      font-size: 0.88rem;
-      color: var(--mid);
-      line-height: 1.7;
-    }
-    .intro p + p { margin-top: 0.75rem; }
+    .intro p, .outside p { font-size: 1rem; color: var(--mid); }
+    .intro p + p, .outside p + p { margin-top: 0.8rem; }
 
-    /* ── Research entries ─── */
-    .entry + .entry { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+    /* ── Entries / projects / edu share one look ─── */
+    .entry, .project, .edu { padding-left: 1rem; border-left: 3px solid var(--rule); }
+    .entry:hover, .project:hover, .edu:hover { border-left-color: var(--red); }
+    .entry + .entry { margin-top: 2rem; }
+    .project + .project { margin-top: 1.9rem; }
+    .edu + .edu { margin-top: 1.6rem; }
 
-    .entry-top {
+    .entry-top, .project-head, .edu-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.4rem;
-      margin-bottom: 0.1rem;
     }
-
-    .entry-org {
-      font-size: 0.93rem;
+    .entry-org, .project-title, .edu-org {
+      font-size: 1.06rem;
       font-weight: 600;
+      line-height: 1.4;
       color: var(--text);
     }
-
-    .entry-period {
+    .project-title a { color: var(--red); }
+    .entry-period, .edu-period {
+      font-family: var(--sans);
       font-size: 0.78rem;
-      color: var(--light);
+      font-weight: 500;
+      color: var(--red);
       white-space: nowrap;
     }
-
-    .entry-role {
-      font-size: 0.83rem;
+    .entry-role, .edu-degree {
+      font-size: 0.95rem;
+      font-style: italic;
       color: var(--red);
       margin-bottom: 0.65rem;
     }
+    .edu-degree { margin-bottom: 0.25rem; }
 
-    .entry-body {
-      font-size: 0.88rem;
-      color: var(--mid);
-      line-height: 1.7;
-    }
-
-    .entry-body p + p { margin-top: 0.5rem; }
-
-    .entry-link {
-      display: inline-block;
-      margin-top: 0.6rem;
-      font-size: 0.8rem;
-      color: var(--red);
-    }
-
-    /* ── Projects ─── */
-    .project + .project { margin-top: 1.8rem; padding-top: 1.8rem; border-top: 1px solid var(--rule); }
-
-    .project-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .project-title {
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .project-title a { color: var(--text); }
-    .project-title a:hover { color: var(--red); text-decoration: none; }
+    .entry-body, .project-desc { font-size: 0.98rem; color: var(--mid); }
+    .entry-body p + p, .project-desc + .project-desc { margin-top: 0.55rem; }
 
     .project-status {
-      font-size: 0.75rem;
-      color: var(--light);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #fff;
+      background: var(--red);
+      border-radius: 999px;
+      padding: 0 0.75rem;
       white-space: nowrap;
     }
-
     .project-meta {
+      font-family: var(--sans);
       font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 0.5rem;
     }
+    .edu-note { font-size: 0.93rem; color: var(--muted); }
 
-    .project-desc {
-      font-size: 0.88rem;
-      color: var(--mid);
-      line-height: 1.7;
-    }
-
-    /* ── Education ─── */
-    .edu + .edu { margin-top: 1.6rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
-
-    .edu-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .edu-org {
-      font-size: 0.93rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-
-    .edu-period {
-      font-size: 0.78rem;
-      color: var(--light);
-    }
-
-    .edu-degree {
-      font-size: 0.83rem;
-      color: var(--red);
-      margin-bottom: 0.25rem;
-    }
-
-    .edu-note {
-      font-size: 0.83rem;
-      color: var(--muted);
-    }
-
-    /* ── Sidebar ─── */
-
-    .side-section {
-      border-top: 1px solid var(--rule);
-      padding-top: 1.2rem;
-    }
-    
-    .side-section h3 {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 1rem;
-    }
-    
-    .side-section p {
-      font-size: 0.84rem;
-      color: var(--mid);
-      line-height: 1.6;
-      margin-bottom: 0.75rem;
-    }
-    
-    .side-label {
-      font-size: 0.68rem;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--light);
-      margin-top: 1.3rem;
-      margin-bottom: 0.9rem;
-    }
-    
-    .side-links {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-    }
-    
-    .side-links a {
-      font-size: 0.82rem;
-      color: var(--red);
-      line-height: 1.5;
-    }
-
-    /* ── Skills & Events ─── */
-    .plain-list {
-      list-style: none;
-      font-size: 0.88rem;
-      color: var(--mid);
-      line-height: 1.7;
+    /* ── Lists ─── */
+    .plain-list { list-style: none; font-size: 0.98rem; color: var(--mid); }
+    .plain-list li { padding-left: 1rem; position: relative; }
+    .plain-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.72em;
+      width: 6px; height: 6px;
+      background: var(--red);
+      border-radius: 50%;
     }
     .plain-list li + li { margin-top: 0.6rem; }
-    .plain-list .muted { color: var(--light); font-size: 0.8rem; }
+    .plain-list strong { color: var(--text); }
+    .plain-list .muted { font-family: var(--sans); color: var(--light); font-size: 0.78rem; }
 
-    /* ── Footer ─── */
+    .recordings-label { margin-top: 1.2rem; font-size: 1rem; font-style: italic; color: var(--mid); }
+    .recordings { margin-top: 0.6rem; }
+    .recordings li { font-size: 0.95rem; }
+
     footer {
       margin-top: 4rem;
       padding-top: 1.2rem;
-      border-top: 1px solid var(--rule);
+      border-top: 2px solid var(--red);
+      font-family: var(--sans);
       font-size: 0.78rem;
       color: var(--light);
     }
 
-    /* ── Mobile ─── */
-    @media (max-width: 900px) {
-
-      body {
-        padding: 2.5rem 1.25rem 5rem;
-      }
-    
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 3rem;
-      }
-    
-      .sidebar {
-        position: static;
-        order: 2;
-      }
-
-      .main-content {
-        order: 1;
-      }
+    @media (max-width: 600px) {
+      body { padding: 2.5rem 1.25rem 4rem; font-size: 16px; }
+      header h1 { font-size: 1.65rem; letter-spacing: 0.05em; }
     }
   </style>
 </head>
 
 <body>
+<main>
 
-<div class="layout">
-
-<aside class="sidebar">
-
-  <div class="side-section">
-    <h3>Outside Research</h3>
-
-    <p>
-      Hindustani classical violinist with a
-      <strong>Sangeet Visharad</strong> degree.</p>
-    <p>
-      Former Child Radio Artist at All India Radio, Cuttack (2020 - 2023).
-    </p>
-
-    <p>
-      I also do Photography <a href="https://instagram.com/dscvrpsa" target="_blank" rel="noopener">
-        (@dscvrpsa)
-      </a>
-    </p>
-
-    <p class="side-label">Some Recordings:</p>
-        <div class="side-links">
-        
-          <a href="https://www.youtube.com/watch?v=uWxHA_tGrvg" target="_blank" rel="noopener">
-            · World Music Day Performance 2025
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=Ghg2sKyBuxw" target="_blank" rel="noopener">
-            · Mere Dholna (Bhool Bhulaiyaa) - Cover
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=FiTxuTWbknA" target="_blank" rel="noopener">
-            · Performance at 9th Annual Biotech Industry Conclave 2023
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=M17_pre43Gg" target="_blank" rel="noopener">
-            · Mishra Pilu Dhun and Pahadi Dhun on AIR Cuttack
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=yRY1HE35pMM" target="_blank" rel="noopener">
-            · Violin Performance @ Rabindra Mandap (2017)
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=Ire0aEMiDDE" target="_blank" rel="noopener">
-            · Violin Performance @ SIS Instrumental Competition 2017 (1st Prize)
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=jKZpwretDns" target="_blank" rel="noopener">
-            · Violin Performance @ AAMAD 2017 Pt.1
-          </a>
-        
-          <a href="https://www.youtube.com/watch?v=-M5GVYskHz8" target="_blank" rel="noopener">
-            · Violin Performance @ AAMAD 2017 Pt.2
-          </a>
-        
-        </div>
-
-  </div>
-
-</aside>
-
-<main class="main-content">
-
-<!-- ── HEADER ── -->
 <header>
-  <h1>Prisha Sanyal-Aich</h1>
+  <h1>PRISHA SANYAL-AICH</h1>
   <p class="affil">
     B.Tech &amp; M.Tech (Dual Degree), Biotechnology · KIIT University, Bhubaneswar<br>
     Computational pathology · RNA-seq &amp; statistical genomics · ML for biology
@@ -397,24 +226,19 @@
   <h2>About</h2>
   <div class="intro">
     <p>
-        I am a 4th-year Biotechnology student at KIIT University. My work combines wet-lab
-    technique with data analysis, from tissue preparation and PCR workflows to Python-based
-    image analysis, RNA-seq analysis, and statistical testing.
+      Hi! I'm a 4th-year Biotechnology student at KIIT University. I like working on both sides of biology, the wet lab and the data. That's meant everything from tissue prep and PCR to Python image analysis, RNA-seq, and a lot of statistical testing.
     </p>
     <p>
-        I am broadly interested in machine learning for biology, statistical genomics,
-    and interpretable computational methods for biomedical data. 
+      I'm really into machine learning for biology, statistical genomics, and computational methods for biomedical data that you can actually interpret.
     </p>
     <p>
-      In 2026 I worked at the Institute of Life Sciences (ILS), Bhubaneswar, in two labs:
-    with Dr. Shantibhusan Senapati on histology and genotyping for translational cancer models,
-    alongside a computational pathology pipeline for oral cancer; and with Dr. Sunil Raghav
-    on RNA-seq differential expression and pathway analysis.
+      In 2026 I spent time at the Institute of Life Sciences (ILS), Bhubaneswar, in two labs. With Dr. Shantibhusan Senapati I did histology and genotyping for translational cancer models and built a computational pathology pipeline for oral cancer. With Dr. Sunil Raghav I got into RNA-seq differential expression and pathway analysis.
     </p>
     <p>
-        Previously, I interned at NISER, Bhubaneswar, where I worked on TRP ion channel
-    biology, fluorescence image analysis, and statistical analysis of microscopy-derived
-    data. I also contribute to open-source projects at events such as GSSoC and Hacktoberfest.
+      Before that, I interned at NISER, Bhubaneswar, working on TRP ion channels, fluorescence image analysis, and the statistics of microscopy data. I also contribute to open source now and then through events like GSSoC and Hacktoberfest.
+    </p>
+    <p>
+      Outside research, I love playing the violin and taking photographs as well.
     </p>
   </div>
 </section>
@@ -423,55 +247,95 @@
 <section id="research">
   <h2>Research</h2>
 
-    <div class="entry">
+  <div class="entry">
     <div class="entry-top">
-      <span class="entry-org">Institute of Life Sciences (ILS), Bhubaneswar</span>
-      <span class="entry-period">Jun 2026</span>
+      <span class="entry-org">MITACS Globalink Research Intern · Dr. Christina Castellani</span>
+      <span class="project-status">Incoming</span>
+      <span class="entry-period">May – Jul 2027</span>
     </div>
-    <div class="entry-role">RNA-seq Data Analysis · Dr. Sunil Raghav</div>
+    <div class="entry-role">Western University, London, Ontario, Canada</div>
     <div class="entry-body">
-      <p>Analysed laboratory-generated paired-end RNA-seq data comparing TFH and 2DG conditions.</p>
-      <p>Ran quality control, read alignment (HISAT2), and gene quantification (featureCounts) in Linux-based workflows.</p>
-      <p>Performed differential expression analysis with DESeq2 in R, identifying 1,919 significant DEGs, and explored pathway-level changes using GO, KEGG, and GSEA.</p>
+      <p>I'll be working on "The Effect of Mitochondrial DNA Variation on the Metabolome, Epigenome, and Transcriptome".</p>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-top">
-      <span class="entry-org">Institute of Life Sciences (ILS), Bhubaneswar</span>
+      <span class="entry-org">Minor Project Student · Dr. Luna Goswami</span>
+      <span class="entry-period">Dec 2026 – Apr 2027</span>
+    </div>
+    <div class="entry-role">KIIT School of Biotechnology, Bhubaneswar</div>
+    <div class="entry-body">
+      <p>My 8th-semester minor project, on making nanoparticles with plants (green synthesis), then optimising and characterising them.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-top">
+      <span class="entry-org">RNA-seq Data Analysis · Dr. Sunil Raghav</span>
+      <span class="entry-period">Jun 2026 – Apr 2027</span>
+    </div>
+    <div class="entry-role">Institute of Life Sciences (ILS), Bhubaneswar</div>
+    <div class="entry-body">
+      <p>Analysed paired-end RNA-seq data generated in the lab, comparing TFH and 2DG conditions.</p>
+      <p>Handled quality control, alignment (HISAT2), and gene quantification (featureCounts) in Linux-based workflows.</p>
+      <p>Ran differential expression with DESeq2 in R and found 1,919 significant DEGs, then dug into pathway-level changes with GO, KEGG, and GSEA.</p>
+      <p>Also getting my hands on whole exome sequencing and NGS data.</p>
+    </div>
+  </div>
+
+  <div class="entry">
+    <div class="entry-top">
+      <span class="entry-org">Summer Research Intern · Dr. Shantibhusan Senapati</span>
       <span class="entry-period">May – Jun 2026</span>
     </div>
-    <div class="entry-role">Summer Research Intern · Dr. Shantibhusan Senapati</div>
+    <div class="entry-role">Institute of Life Sciences (ILS), Bhubaneswar</div>
     <div class="entry-body">
-      <p>Prepared tissue and assessed H&amp;E-stained sections (tongue, pancreas, lung, liver) for translational cancer-model work.</p>
-      <p>PCR-based genotyping of transgenic loci (KRAS, PDX1-Cre, MIF, JA7, TP53) across multiple mouse cohorts, including gel interpretation and troubleshooting of ambiguous results; genomic DNA isolation and NanoDrop quality assessment.</p>
-      <p>Built a computational pathology pipeline for oral squamous cell carcinoma (OSCC) histopathology classification using handcrafted image descriptors and classical machine learning, evaluated across multiple magnifications.</p>
+      <p>Prepared tissue and looked at H&amp;E-stained sections (tongue, pancreas, lung, liver) for translational cancer-model work.</p>
+      <p>Did PCR genotyping of transgenic loci (KRAS, PDX1-Cre, MIF, JA7, TP53) across several mouse cohorts. That meant reading gels, troubleshooting the confusing ones, isolating genomic DNA, and checking quality on the NanoDrop.</p>
+      <p>Built a computational pathology pipeline for classifying oral squamous cell carcinoma (OSCC) histopathology, using handcrafted image features and classical machine learning across multiple magnifications.</p>
     </div>
   </div>
 
   <div class="entry">
     <div class="entry-top">
-      <span class="entry-org">NISER, Bhubaneswar</span>
+      <span class="entry-org">Summer Research Intern · Prof. Chandan Goswami</span>
       <span class="entry-period">May – Jul 2025</span>
     </div>
-    <div class="entry-role">Summer Research Intern · Prof. Chandan Goswami</div>
+    <div class="entry-role">National Institute of Science Education and Research (NISER), Bhubaneswar</div>
     <div class="entry-body">
-      <p>Investigated TRP ion channels (TRPV4, TRPM8) in adipocyte models, studying calcium signalling and lipid droplet formation, through PCR primer design, molecular cloning into fluorescent reporter vectors, and multi-species phylogenetic analysis. </p>
-      <p>Quantified TRPM8 fluorescence intensity across 50+
-        confocal images and observed a 3.2× increase in calcium signalling under the tested condition (p &lt; 0.01).
-      </p>
-      <p>
-        Conducted dose-response analysis of AMTB (a TRPM8 antagonist) on lipid droplet morphology
-        across 4,878 observations, applying Kruskal-Wallis and Bonferroni-corrected Dunn's
-        post-hoc testing for Area, Perimeter, and Integrated Density.
-      </p>
+      <p>Studied TRP ion channels (TRPV4, TRPM8) in adipocyte models, looking at calcium signalling and lipid droplet formation. I designed PCR primers, cloned into fluorescent reporter vectors, and did multi-species phylogenetic analysis.</p>
+      <p>Quantified TRPM8 fluorescence across 50+ confocal images and saw a 3.2× increase in calcium signalling under the tested condition (p &lt; 0.01).</p>
+      <p>Also ran a dose-response analysis of AMTB (a TRPM8 antagonist) on lipid droplet morphology across 4,878 observations, using Kruskal-Wallis with Bonferroni-corrected Dunn's post-hoc tests for Area, Perimeter, and Integrated Density.</p>
     </div>
   </div>
 </section>
 
 <!-- ── PROJECTS ── -->
 <section id="projects">
-  <h2>Selected Projects</h2>
+  <h2>Projects</h2>
+
+  <div class="project">
+    <div class="project-head">
+      <span class="project-title">Reading the gut from a drop of blood: microbiome state inference from the host metabolome</span>
+      <span class="project-status">Manuscript in preparation</span>
+    </div>
+    <div class="project-meta">Sanyal-Aich, P., &amp; Aich, P. (2026) · State-space modelling · Bayesian estimation · ML</div>
+    <p class="project-desc">
+      How much can you actually tell about the gut microbiome from a host's metabolomic profile? This work looks at the mathematical and information-theoretic limits of that question, using state-space modelling, Bayesian estimation, and machine learning. It also explores functional redundancy and perturbation-based experimental design to get better at recovering microbial states.
+    </p>
+  </div>
+
+  <div class="project">
+    <div class="project-head">
+      <span class="project-title">SmartSkin: Smart Hydrogel Wound Dressing with Integrated Monitoring</span>
+      <span class="project-status">In progress</span>
+    </div>
+    <div class="project-meta">@ KSBT · Biomedical Engineering Elective Project · Alginate hydrogel · ESP32 · OLED</div>
+    <p class="project-desc">
+      A team project where we're building an artificial-skin wound dressing that keeps an eye on its own (simulated) wound environment. The dressing is a sodium alginate hydrogel crosslinked with calcium chloride, and we test it with swelling, water retention, degradation, and flexibility experiments. An ESP32 reads temperature, moisture, and pH from a simulated wound-fluid setup and shows readings and threshold-based warnings on an OLED, with an optional Wi-Fi dashboard.
+    </p>
+  </div>
 
   <div class="project">
     <div class="project-head">
@@ -480,13 +344,12 @@
       </span>
     </div>
     <div class="project-meta">@ILS · Python · scikit-learn · OpenCV</div>
-      <p class="project-desc">
-        Computational pathology pipeline for classification of H&amp;E-stained oral histopathology images (Normal vs. OSCC) using handcrafted image features and classical machine learning methods. Implemented Haralick texture descriptors, Local Binary Patterns (LBP), and colour-based features with Random Forest and SVM benchmarking across multiple magnifications and feature combinations.
-      </p>
-    
-      <p class="project-desc" style="margin-top:0.7rem;">
-        The project includes reproducible cross-validation workflows, learning curve analysis, calibration assessment, SHAP explainability, and structured experiment tracking across ~250 experimental runs. The best models reached an AUC of 0.98 and F1-score of 0.94 on the evaluated dataset, with limitations and dataset assumptions explicitly documented.
-      </p>
+    <p class="project-desc">
+      A computational pathology pipeline that classifies H&amp;E-stained oral histopathology images (Normal vs. OSCC) using handcrafted features and classical ML. I used Haralick texture descriptors, Local Binary Patterns (LBP), and colour features, and benchmarked Random Forest and SVM across magnifications and feature combinations.
+    </p>
+    <p class="project-desc">
+      It comes with reproducible cross-validation, learning curves, calibration checks, SHAP explainability, and experiment tracking across ~250 runs. The best models hit an AUC of 0.98 and F1-score of 0.94 on the evaluated dataset, and I've documented the limitations and dataset assumptions openly.
+    </p>
   </div>
 
   <div class="project">
@@ -497,15 +360,9 @@
     </div>
     <div class="project-meta">@ NISER · Python, SciPy, scikit-posthocs</div>
     <p class="project-desc">
-      Statistical analysis of AMTB (TRPM8 antagonist) effects on lipid droplet morphology
-      across six concentration groups (Control–10 µM), 4,878 droplet observations.
-      Non-normality and unequal variances confirmed (Shapiro-Wilk, Levene's); Kruskal-Wallis
-      with Bonferroni-corrected Dunn's post-hoc applied to Area, Perimeter, and IntDen.
-      10 µM AMTB reduced all three measures consistently; lower doses were inconsistent.
-      Analysis captures morphological effects of AMTB rather than direct TRPM8 activity.
+      A statistical analysis of how AMTB (a TRPM8 antagonist) affects lipid droplet morphology, across six concentration groups (Control to 10 µM) and 4,878 droplet observations. The data turned out non-normal with unequal variances (Shapiro-Wilk, Levene's), so I used Kruskal-Wallis with Bonferroni-corrected Dunn's post-hoc on Area, Perimeter, and IntDen. 10 µM AMTB reduced all three consistently, while lower doses were all over the place. Worth remembering that this captures morphological effects of AMTB, not direct TRPM8 activity.
     </p>
   </div>
-
 </section>
 
 <!-- ── EDUCATION ── -->
@@ -518,7 +375,7 @@
       <span class="edu-period">2023 – 2028</span>
     </div>
     <div class="edu-degree">B.Tech + M.Tech (Dual Degree) · Biotechnology</div>
-    <p class="edu-note"><strong>Activities:</strong> SPIC MACAY – KIIT Chapter (Violinist) · KORUS – Infinity Melody (Violinist) · Kreative Eye (Photographer)</p>
+    <p class="edu-note"><strong>Activities:</strong> Violinist @ KORUS (Infinity Melody) &amp; Musika (KSBT) · Photographer @ Kreative Eye (Broadcasting) &amp; Photografia (KSBT)</p>
   </div>
 
   <div class="edu">
@@ -546,20 +403,36 @@
 <section id="events">
   <h2>Workshops &amp; Events</h2>
   <ul class="plain-list">
-    <li>SynBioCon Bioinformatics Workshop — RNA-seq analysis and multi-omics integration <span class="muted">· IIT Bombay × IIT Kharagpur, 2026</span></li>
-    <li>Metabolomics &amp; Microbiome: Systems-Level Insights into Human Health and Disease — Participant <span class="muted">· NISER, 2026</span></li>
-    <li>Biotech Industry Conclave — Attendee (2023–2026), Organizing Committee (2026) <span class="muted">· KIIT School of Biotechnology</span></li>
-    <li>International Conference on Blue Economy — Attendee <span class="muted">· KIIT University, 2025</span></li>
+    <li>SynBioCon Bioinformatics Workshop: RNA-seq analysis and multi-omics integration <span class="muted">· IIT Bombay × IIT Kharagpur, 2026</span></li>
+    <li>Metabolomics &amp; Microbiome: Systems-Level Insights into Human Health and Disease (participant) <span class="muted">· NISER, 2026</span></li>
+    <li>Biotech Industry Conclave: attendee (2023–2026), Organizing Committee (2026) <span class="muted">· KIIT School of Biotechnology</span></li>
+    <li>International Conference on Blue Economy (attendee) <span class="muted">· KIIT University, 2025</span></li>
   </ul>
 </section>
-  
-<!-- ── FOOTER ── -->
+
+<!-- ── OUTSIDE RESEARCH ── -->
+<section id="outside" class="outside">
+  <h2>Outside Research</h2>
+  <p>
+    When I'm not in the lab or staring at code, I'm usually playing the violin. I'm a Hindustani classical violinist with a <strong>Sangeet Visharad</strong> degree, and from 2020 to 2023 I was a Child Radio Artist at All India Radio, Cuttack.</p>
+  <p>I also do photography, mostly over at <a href="https://instagram.com/dscvrpsa" target="_blank" rel="noopener">@dscvrpsa</a>.</p>
+  <p class="recordings-label">A few recordings, if you feel like listening:</p>
+  <ul class="plain-list recordings">
+    <li><a href="https://www.youtube.com/watch?v=uWxHA_tGrvg" target="_blank" rel="noopener">World Music Day Performance 2025</a></li>
+    <li><a href="https://www.youtube.com/watch?v=Ghg2sKyBuxw" target="_blank" rel="noopener">Mere Dholna (Bhool Bhulaiyaa), cover</a></li>
+    <li><a href="https://www.youtube.com/watch?v=FiTxuTWbknA" target="_blank" rel="noopener">Performance at the 9th Annual Biotech Industry Conclave 2023</a></li>
+    <li><a href="https://www.youtube.com/watch?v=M17_pre43Gg" target="_blank" rel="noopener">Mishra Pilu Dhun and Pahadi Dhun on AIR Cuttack</a></li>
+    <li><a href="https://www.youtube.com/watch?v=yRY1HE35pMM" target="_blank" rel="noopener">Violin Performance @ Rabindra Mandap (2017)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=Ire0aEMiDDE" target="_blank" rel="noopener">Violin Performance @ SIS Instrumental Competition 2017 (1st Prize)</a></li>
+    <li><a href="https://www.youtube.com/watch?v=jKZpwretDns" target="_blank" rel="noopener">Violin Performance @ AAMAD 2017 Pt.1</a></li>
+    <li><a href="https://www.youtube.com/watch?v=-M5GVYskHz8" target="_blank" rel="noopener">Violin Performance @ AAMAD 2017 Pt.2</a></li>
+  </ul>
+</section>
+
 <footer>
-  Updated: 06.12.26
+  Updated: December 2026
 </footer>
 
 </main>
-</div>
-
 </body>
 </html>
